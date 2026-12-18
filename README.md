@@ -38,9 +38,13 @@ When a user clicks a fix button, raises a CAPA or publishes an audit pack (or co
 
 TraceReady has no servers of its own and makes no calls outside Atlassian. Data is not sold, shared with third parties or used to train models. Rovo and MCP tool calls are processed by Atlassian under Atlassian's terms.
 
+## Closed and changed accounts
+
+About once a week, TraceReady reports the account IDs it stores to Atlassian, as Atlassian's user privacy rules require. If Atlassian answers that an account was closed, TraceReady deletes the pull request titles kept for it and removes its account ID and team names from its sign-offs, which then show "Former user".
+
 ## Logs
 
-Forge keeps short-lived invocation logs that the developer can read for troubleshooting. TraceReady logs error messages and how many releases the daily job checked, not the content of your work items.
+Forge keeps short-lived invocation logs that the developer can read for troubleshooting. TraceReady logs error messages and how many releases the daily job checked and accounts it reported, not the content of your work items.
 
 ## Removing data
 
