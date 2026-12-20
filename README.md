@@ -1,7 +1,5 @@
 # TraceReady privacy policy
 
-Effective 18 December 2026
-
 > TraceReady runs entirely on Atlassian's Forge platform. It reads your Jira and Confluence data only to calculate release readiness, stores a small amount of derived data in Atlassian-hosted app storage, and sends nothing to any server outside Atlassian. There is no tracking, advertising or sale of data.
 
 ## What TraceReady is
@@ -52,4 +50,4 @@ Uninstalling TraceReady from your site removes its app storage under Atlassian's
 
 ## Changes and contact
 
-If this policy changes, the effective date above will be updated. For questions or requests about your data, use the customer support contact shown on TraceReady's installation page.
+If this policy changes, the new version will be published on this page. For questions or requests about your data, use the customer support contact shown on TraceReady's installation page.
