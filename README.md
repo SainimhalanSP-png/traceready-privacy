@@ -13,7 +13,7 @@ TraceReady is a Forge app for Jira and Confluence. It checks whether a release i
 - Confluence spaces you can see, so you can choose where to publish an audit pack.
 - Through Atlassian's Teamwork Graph: development items already linked to your work items (pull requests, commits, branches, builds, deployments, repositories), and the Atlassian teams of the person signing off a release.
 
-Requests made from a user's screen or from Rovo run with that user's own permissions, so the app sees only what that user can see. A once-a-day scheduled job records readiness scores for releases that have already been viewed.
+Requests made from a user's screen or from Rovo run with that user's own permissions, so the app sees only what that user can see. The optional workflow check, which a Jira admin can add to a transition, reads as the app, so that its answer is complete and the same for everyone. Its message names no linked item. A once-a-day scheduled job records readiness scores for releases that have already been viewed.
 
 ## Data the app stores
 
@@ -21,6 +21,7 @@ Requests made from a user's screen or from Rovo run with that user's own permiss
 | --- | --- | --- |
 | Space settings | Which labels, issue types, link types and priorities define your trace model, the industry, the approval roles and the rules you turned on | Changed or app uninstalled |
 | Readiness history | Date, score, counts and the keys of open gaps for a release (up to 120 points) | App uninstalled |
+| Change predictions | For a simulated change: the key of the item, the time, the score before and after, the keys of the open gaps, and how it turned out (up to 40 per space) | Replaced by newer ones, sample reset, or app uninstalled |
 | Release sign-off | Signer's Atlassian account ID and team names (the signer's name is looked up when shown, not stored), the score, a fingerprint of the release state, the key and title of each gap open at that moment, the approval rules in force, and the reason the signer typed for accepting open gaps | Revoked or app uninstalled |
 | Signed evidence | For each work item behind a sign-off: its key, role, links and their types, status in the trace, risk level, and the dates its text last changed and its test passed. Also the space settings that decide what counts. No titles, descriptions or names | Sign-off revoked or replaced, or app uninstalled |
 | Published audit packs | For the 10 newest packs of each release: the title, link, Confluence space and version of the page, the time, the score, the evidence fingerprint and the same evidence record as for a sign-off, so the pack can be verified later. The title contains the name of the Jira space and the release | Replaced by newer packs, or app uninstalled |
