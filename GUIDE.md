@@ -1,59 +1,68 @@
-# TraceReady for Jira: user guide
+# Try TraceReady
 
-TraceReady shows whether a release has complete traceability evidence. It follows the links between your requirements, designs, tests and risks in Jira and lists every gap with a way to fix it.
+**See what one edit would break before you press Save.**
 
-TraceReady reports facts from Jira. It does not give regulatory, legal, medical or safety advice, and it does not decide whether a product is safe, compliant or may be released. A qualified person makes those decisions.
+A requirement has a test, and the test is green. Then somebody edits the requirement. The green tick is still there, but it no longer proves anything. TraceReady finds that in Jira, and shows what the next edit would break before anyone makes it.
 
-## Set up
+It is for teams that must prove every requirement was designed, tested and covered against risk: medical devices, cars, aircraft.
 
-1. Install TraceReady on your Jira site. You need to be a site administrator.
-2. Open **Apps → TraceReady** in the Jira sidebar.
-3. To try it first, click **Create sample space**. It creates a space called Insulin Pump with 38 work items and some gaps to find. **Remove sample data** deletes those work items again.
+## Try it in 5 minutes
 
-## Use it on your own space
+You need an Atlassian Cloud site with Jira and Confluence, and you must be its administrator. Open the installation link, choose your site, leave both products ticked and click **Install**.
 
-1. Give each work item one of these labels: `tr-requirement`, `tr-design`, `tr-test` or `tr-risk`. You can use your own labels or work types instead: a space administrator can map them in the **Settings** tab.
-2. Link related work items with **relates to**: design to requirement, test to requirement, risk to the requirement that controls it.
-3. Set the fix version, so that each item belongs to a release.
-4. A test counts as passed when it is done. Risks with the priority High or Highest count as high risks.
+1. In Jira, open **Apps → TraceReady** and click **Create sample space**. After about a minute you have an insulin pump project with 38 work items.
+2. Look at **Release 2.3**: **80/100, Not audit-ready**. Open **Trace matrix** and click **Why?** next to "Pump suspends delivery when glucose < 70". You see the rule, the two dates and the link behind the answer.
+3. Choose **Release 2.2**: **100/100**. Open **History & sign-off** and sign it off.
+4. Open **Change impact**, pick "Occlusion alarm sounds within 30 min of a blocked line" and click **Simulate change**. You see **100 → 71**. Nothing has changed in Jira yet.
+5. Now edit the description of that requirement in Jira, save, and click **Refresh** in TraceReady. The score is **71**, and the page says **It happened as predicted**. Your sign-off names the requirement that changed.
+
+Prefer a tour? **Start guided audit** takes you through the main story in five steps. **Remove sample data** deletes the sample work items again.
 
 ## What you see
 
 | Tab | What it shows |
 |---|---|
-| Overview | The readiness score, the verdict and every gap, with a button to fix it where possible |
-| Trace matrix | Each requirement with its design, tests, risks and code evidence |
+| Overview | The score, the verdict and every gap, with a button to fix it where possible |
+| Trace matrix | Each requirement with its design, tests, risks and linked code, and **Why?** for each answer |
 | Risks | Each risk and whether its control is verified |
-| History & sign-off | How the score changed, and the sign-off of a release |
-| Settings | Which labels, work types, links and priorities TraceReady uses |
+| Change impact | Tests to run again, risks exposed, the score before and after, a graph, and whether earlier predictions came true |
+| Compare releases | Gaps that are new, carried over, closed or back |
+| History & sign-off | How the score changed, approvals by role, the sign-off and what changed since |
+| Audit pack | Publish the proof as a Confluence page, and verify later that it still holds |
+| Settings | Which labels, work types, links and priorities count, your industry and the approval rules |
 
-**Gaps.** TraceReady reports requirements with no test, no design or a test that has not passed, requirements that changed after their test passed, risks with no control, high risks whose control is not verified, and tests that are not linked to a requirement.
+Also in TraceReady:
+- **On a work item:** click the **Apps** button and choose **TraceReady trace**.
+- **On a dashboard:** add the gadget **TraceReady release readiness**.
+- **In Confluence:** type `/TraceReady` to add a live readiness card to a page.
+- **In Rovo:** choose the **TraceReady Auditor** agent and ask "Is release 2.3 of project PUMP audit-ready?" It asks before it changes anything.
+- **In a workflow (optional):** a Jira administrator can add the **TraceReady evidence check** to a transition. A requirement or risk then cannot move on while its test evidence is missing or out of date.
 
-**Sign-off.** A release without blocking gaps can be signed off. The sign-off keeps a fingerprint of the evidence and is marked as out of date when the evidence changes. The signer or a space administrator can revoke it.
+## Use it on your own space
 
-**On a work item.** Click the **Apps** button and choose **TraceReady trace** to see what the item is linked to and what is missing.
+1. Give each work item one label: `tr-requirement`, `tr-design`, `tr-test` or `tr-risk`. Or map your own labels or work types in **Settings**.
+2. Link related items with **relates to**: design to requirement, test to requirement, risk to the requirement that controls it.
+3. Set the fix version, so that each item belongs to a release.
+4. Give high risks the priority **High** or **Highest**.
 
-**On a dashboard.** Add the gadget **TraceReady release readiness** and choose a space and a release.
+## How it decides
 
-**With Rovo.** If Rovo is on your site, choose the **TraceReady Auditor** agent and ask, for example, "Which traceability gaps are open in release 2.3 of project PUMP?" The agent asks before it changes anything.
+The score is calculated by fixed rules. There is no AI in it.
 
-## Permissions
+- Every linked test must have passed, not only one.
+- A test must have passed after the requirement and the test itself were last edited.
+- A test closed as rejected, cancelled or not run is not a pass.
+- Every risk needs a control, and every control of a high risk must be verified.
+- A release with blocking gaps cannot be signed off.
 
-| Permission | Why TraceReady needs it |
-|---|---|
-| View Jira work items, spaces and users | To read work items, links, versions and change history, and to show the name of the person who signed off |
-| Create and edit Jira work items | To create missing items, links and draft CAPA work items when you click a button |
-| Manage Jira spaces and settings | To create the sample space and its versions, and to check who may change settings |
-| App storage | To keep settings, readiness history and sign-offs |
-| Report personal data | To tell Atlassian which account IDs are stored, so that closed accounts are erased |
-| Teamwork Graph | To show linked pull requests, commits and deployments, and the teams of the person signing off |
+TraceReady reports facts from Jira. It does not give regulatory, legal, medical or safety advice, and it does not certify anything. A qualified person makes those decisions.
 
-TraceReady makes no calls outside Atlassian. See the [privacy policy](https://github.com/SainimhalanSP-png/traceready-privacy).
+## Your data
+
+TraceReady runs on Atlassian Forge, has no servers of its own, and by itself sends nothing outside Atlassian. If you connect an external MCP client, that client receives the answers you ask it for. See the [privacy policy](README.md).
 
 ## Questions
 
-- **"No traceable items yet"**: no work item in this space has the labels or work types from the Settings tab.
-- **A requirement says it changed after its test passed**: its summary or description was edited after the test was done. Run the test again and move it to Done again.
-- **A space has more than 5,000 matching items**: choose one release.
-
-For help, use the support contact on the Marketplace listing.
+- **"No traceable items yet":** no work item in this space has the labels or work types from the Settings tab.
+- **A requirement says it changed after its test passed:** its summary or description was edited after the test was done. Run the test again and move it to Done again.
+- **A space has more than 5,000 matching items:** TraceReady says so instead of showing a score it cannot stand behind.
